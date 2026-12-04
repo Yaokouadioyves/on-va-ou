@@ -1,0 +1,10 @@
+# produit par outils/contributions.py --generer (fait automatiquement à la publication)
+app/data/prix.json
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# réglages locaux
+.claude/

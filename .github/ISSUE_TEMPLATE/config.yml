@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Envoyer un prix
+    url: https://github.com/Yaokouadioyves/on-va-ou/blob/main/CONTRIBUTING.md#envoyer-un-prix
+    about: Pas besoin de ticket — le prix s'envoie directement depuis l'appli, en 2 minutes.

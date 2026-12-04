@@ -1,0 +1,25 @@
+name: Arrêt mal nommé ou mal placé
+description: Un arrêt dont le nom n'est pas celui que tout le monde utilise, ou qui n'est pas au bon endroit sur la carte.
+title: "Arrêt : "
+labels: ["données", "arrêt"]
+body:
+  - type: input
+    id: nom
+    attributes:
+      label: Nom affiché dans l'appli
+    validations:
+      required: true
+  - type: input
+    id: vrai
+    attributes:
+      label: Nom utilisé sur place
+      placeholder: "Carrefour Siporex"
+  - type: textarea
+    id: lieu
+    attributes:
+      label: Où est-il vraiment ?
+      description: Un repère (« devant la pharmacie … »), ou un lien Google Maps / OpenStreetMap.
+  - type: input
+    id: ligne
+    attributes:
+      label: Ligne concernée (n° ou nom)

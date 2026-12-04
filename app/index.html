@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On va où ? — gbaka, wôrô-wôrô, bus et bateaux d'Abidjan</title>
+<meta name="description" content="Itinéraires en gbaka, wôrô-wôrô, bus et bateau-bus à Abidjan.">
+<meta name="theme-color" content="#e8730c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="panneau">
+    <header>
+      <div class="marque">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="var(--accent)"/><path d="M9 30V19a5 5 0 0 1 5-5h17l8 8v8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M9 22h30" stroke="#fff" stroke-width="2.6"/><circle cx="17" cy="32" r="4" fill="#fff"/><circle cx="33" cy="32" r="4" fill="#fff"/></svg>
+        <div><h1>On va où ?</h1><p>Gbaka, wôrô-wôrô, bus et bateaux d'Abidjan</p></div>
+      </div>
+      <nav role="tablist">
+        <button role="tab" data-onglet="trajet" aria-selected="true">Itinéraire</button>
+        <button role="tab" data-onglet="lignes" aria-selected="false">Lignes</button>
+        <button role="tab" data-onglet="apropos" aria-selected="false">À propos</button>
+      </nav>
+    </header>
+
+    <section id="o-trajet" class="onglet">
+      <form id="form" autocomplete="off">
+        <div class="champs">
+          <div class="champ">
+            <span class="pastille dep">A</span>
+            <input id="de" type="search" placeholder="D'où partez-vous ?" aria-label="Départ" enterkeyhint="next">
+            <button type="button" class="icone" id="gps" title="Partir de ma position" aria-label="Partir de ma position">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="champ">
+            <span class="pastille arr">B</span>
+            <input id="a" type="search" placeholder="Où allez-vous ?" aria-label="Arrivée" enterkeyhint="search">
+            <button type="button" class="icone" id="inverser" title="Inverser départ et arrivée" aria-label="Inverser départ et arrivée">
+              <svg viewBox="0 0 24 24"><path d="M7 4v15m0 0-3.5-3.5M7 19l3.5-3.5M17 20V5m0 0-3.5 3.5M17 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul id="suggestions" class="suggestions" hidden></ul>
+        </div>
+        <div class="quand">
+          <label class="puce"><input type="radio" name="quand" value="maintenant" checked><span>Partir maintenant</span></label>
+          <label class="puce"><input type="radio" name="quand" value="heure"><span>Partir à</span></label>
+          <input id="heure" type="time" value="07:30" aria-label="Heure de départ" hidden>
+        </div>
+      </form>
+      <p id="astuce" class="astuce">Tapez un arrêt, un quartier ou un lieu — ou touchez la carte pour choisir le départ et l'arrivée.</p>
+      <div id="recents"></div>
+      <div id="resultats" aria-live="polite"></div>
+    </section>
+
+    <section id="o-lignes" class="onglet" hidden>
+      <div id="liste-lignes">
+        <input id="filtre" type="search" placeholder="Chercher une ligne : « 81 », « Adjamé », « Bingerville »…" aria-label="Chercher une ligne">
+        <div class="filtres" id="filtres-modes"></div>
+        <p id="compte-lignes" class="astuce"></p>
+        <ul id="lignes" class="lignes"></ul>
+      </div>
+      <div id="fiche-ligne" hidden></div>
+    </section>
+
+    <section id="o-apropos" class="onglet" hidden>
+      <h2>À quoi ça sert</h2>
+      <p>Vous dites d'où vous partez et où vous allez ; l'appli propose les gbakas, wôrô-wôrô, bus SOTRA et bateaux-bus à prendre, où monter, où descendre, combien de temps ça dure et, quand on le sait, combien ça coûte.</p>
+      <p>Tout le calcul se fait dans votre téléphone ou votre ordinateur : pas de compte, pas de serveur, rien n'est envoyé nulle part. Une fois ouverte, l'appli marche même sans connexion (seul le fond de carte a besoin d'internet).</p>
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="puces">
+        <li><b>Les durées sont des estimations.</b> Elles ne tiennent pas compte des embouteillages. L'attente est comptée comme la moitié de l'intervalle habituel entre deux véhicules.</li>
+        <li><b>Beaucoup de prix datent de 2021</b> et près de la moitié des lignes n'en ont pas. Quand vous connaissez le vrai prix, touchez le prix d'une étape pour le corriger, puis partagez-le : après relecture, il s'affiche pour tout le monde.</li>
+        <li><b>Les lignes ont été relevées en 2021 et 2023.</b> Certaines ont pu changer depuis. Les gbakas et wôrô-wôrô s'arrêtent à la demande : les arrêts indiqués sont des repères.</li>
+        <li>La marche jusqu'au premier arrêt et depuis le dernier est estimée à vol d'oiseau ; entre deux arrêts, elle suit les vraies rues.</li>
+      </ul>
+      <h2>Mes prix relevés</h2>
+      <p id="mes-prix" class="astuce"></p>
+      <div class="rangee">
+        <button type="button" class="principal" id="partager-prix">Partager mes prix sur GitHub</button>
+        <button type="button" class="secondaire" id="exporter-prix">Enregistrer dans un fichier</button>
+        <button type="button" class="secondaire" id="effacer-prix">Tout effacer</button>
+      </div>
+      <h2>Participer</h2>
+      <p>« On va où ? » est un projet libre et bénévole. Tout le monde peut l'améliorer : envoyer un prix, signaler une ligne qui a changé, corriger un nom d'arrêt ou proposer du code.
+        Le mode d'emploi est sur <a href="https://github.com/Yaokouadioyves/on-va-ou#participer" target="_blank" rel="noopener">la page du projet sur GitHub</a>.</p>
+      <h2>D'où viennent les données</h2>
+      <p id="sources"></p>
+      <p>Fond de carte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Les lignes de gbaka et de wôrô-wôrô de 2023 sont sous licence CC BY-NC : usage non commercial uniquement, sauf accord de DigitalTransport4Africa.</p>
+      <p id="chiffres" class="astuce"></p>
+    </section>
+  </aside>
+  <main>
+    <div id="carte" aria-label="Carte d'Abidjan"></div>
+    <div id="chargement">Chargement du réseau…</div>
+  </main>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

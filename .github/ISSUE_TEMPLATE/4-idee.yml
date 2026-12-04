@@ -1,0 +1,15 @@
+name: Idée ou bug de l'appli
+description: Une fonction qui manque, un bouton qui ne marche pas, un texte pas clair.
+labels: ["appli"]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Décrivez l'idée ou le problème
+    validations:
+      required: true
+  - type: input
+    id: appareil
+    attributes:
+      label: Téléphone ou ordinateur, et navigateur
+      placeholder: "Samsung A15, Chrome"

@@ -1,0 +1,42 @@
+name: Ligne qui a changé, disparu ou manque
+description: Un gbaka, un wôrô-wôrô, un bus ou un bateau qui ne passe plus par là, qui n'existe plus, ou qui manque dans l'appli.
+title: "Ligne : "
+labels: ["données", "ligne"]
+body:
+  - type: dropdown
+    id: cas
+    attributes:
+      label: De quoi s'agit-il ?
+      options:
+        - La ligne existe mais son trajet a changé
+        - La ligne n'existe plus
+        - Il manque une ligne
+        - Le nom ou le terminus est faux
+    validations:
+      required: true
+  - type: input
+    id: ligne
+    attributes:
+      label: N° de ligne dans l'appli (si elle y est)
+      description: Il est affiché en bas de la fiche de la ligne, onglet « Lignes ».
+      placeholder: "10179006"
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Type de transport
+      options: [Gbaka, Wôrô-wôrô, Bus SOTRA, Express, Wibus, Bateau-bus]
+    validations:
+      required: true
+  - type: textarea
+    id: trajet
+    attributes:
+      label: Le trajet réel
+      description: Départ, arrivée, et les principaux arrêts ou quartiers traversés, dans l'ordre. Le prix si vous le connaissez.
+      placeholder: "Départ : gare d'Adjamé Liberté. Passe par … Arrivée : …"
+    validations:
+      required: true
+  - type: input
+    id: quand
+    attributes:
+      label: Quand l'avez-vous constaté ?
+      placeholder: "décembre 2026"

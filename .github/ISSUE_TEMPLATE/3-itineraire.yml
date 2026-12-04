@@ -1,0 +1,24 @@
+name: Itinéraire faux ou bizarre
+description: L'appli propose un trajet qu'aucun Abidjanais ne ferait, ou rate une solution évidente.
+title: "Itinéraire : "
+labels: ["itinéraire"]
+body:
+  - type: input
+    id: lien
+    attributes:
+      label: Lien de la recherche
+      description: Copiez l'adresse de la page après la recherche ; elle contient le départ et l'arrivée.
+    validations:
+      required: true
+  - type: input
+    id: heure
+    attributes:
+      label: Heure de départ choisie
+      placeholder: "07:30"
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Qu'est-ce qui ne va pas ?
+      description: Et qu'auriez-vous pris à la place ?
+    validations:
+      required: true

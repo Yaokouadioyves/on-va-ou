@@ -1,0 +1,12 @@
+{
+  "name": "On va où ? — transports d'Abidjan",
+  "short_name": "On va où ?",
+  "description": "Itinéraires en gbaka, wôrô-wôrô, bus et bateau-bus à Abidjan.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#e8730c",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
